@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For K</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  font-family:'Georgia', serif;
+  background:linear-gradient(#0b0b12,#151524);
+  color:#fff;
+  overflow-x:hidden;
+}
+section{
+  padding:80px 20px;
+  text-align:center;
+}
+h1{
+  font-size:42px;
+  margin-bottom:20px;
+}
+p{
+  max-width:520px;
+  margin:auto;
+  font-size:18px;
+  line-height:1.7;
+  opacity:0.9;
+}
+.slider img{
+  width:280px;
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+  animation:slide 9s infinite;
+}
+@keyframes slide{
+  0%{opacity:0;transform:scale(0.95);}
+  20%{opacity:1;}
+  40%{opacity:1;}
+  60%{opacity:0;}
+  100%{opacity:0;transform:scale(1);}
+}
+.question{
+  background:rgba(255,255,255,0.06);
+  padding:16px;
+  margin:18px auto;
+  max-width:420px;
+  border-radius:14px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.question:hover{
+  background:rgba(255,255,255,0.12);
+}
+.answer{
+  display:none;
+  margin-top:12px;
+  font-size:16px;
+  opacity:0.85;
+}
+.emoji{
+  position:fixed;
+  bottom:-30px;
+  font-size:22px;
+  animation:float 7s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(0);opacity:0;}
+  to{transform:translateY(-110vh);opacity:1;}
+}
+footer{
+  padding:60px 20px;
+  font-size:14px;
+  opacity:0.6;
+}
+</style>
+</head>
+
+<body>
+
+<section>
+<h1>Some feelings arrive quietly 🌙</h1>
+<p>
+Not to disturb.  
+Not to demand.  
+Just to stay.
+</p>
+</section>
+
+<section class="slider">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+</section>
+
+<section>
+<h2>Things I never asked you 💭</h2>
+
+<div class="question" onclick="toggle(this)">
+Why you?
+<div class="answer">Because calm feels rare these days.</div>
+</div>
+
+<div class="question" onclick="toggle(this)">
+What changed?
+<div class="answer">Nothing loud. Just everything inside.</div>
+</div>
+
+<div class="question" onclick="toggle(this)">
+Is this love?
+<div class="answer">Not the kind that rushes. The kind that waits.</div>
+</div>
+
+<div class="question" onclick="toggle(this)">
+Do you expect something?
+<div class="answer">No. This exists even without answers.</div>
+</div>
+
+</section>
+
+<section>
+<p>
+If someday you ever wondered  
+what you meant to me —  
+this was always here 🤍
+</p>
+</section>
+
+<footer>
+Created quietly.  
+On a feeling that didn’t ask permission.
+</footer>
+
+<script>
+function toggle(el){
+  const ans=el.querySelector(".answer");
+  ans.style.display = ans.style.display==="block" ? "none":"block";
+}
+setInterval(()=>{
+  const e=document.createElement("div");
+  e.className="emoji";
+  const emojis=["💙","✨","🌙","🤍"];
+  e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+  e.style.left=Math.random()*100+"%";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),7000);
+},900);
+</script>
+
+</body>
+</html>
